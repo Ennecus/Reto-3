@@ -31,3 +31,29 @@ def fn_GuardarDatos_vo(lista_lst, archivo_str):
     except OSError as error:
         print("No se han podido guardar los datos: " + str(error))
 
+def fn_ExportarInforme_vo(componentes_lst):
+    # Exporta los componentes a un archivo de texto.
+    try:
+        with open("informe_componentes.txt", "w", encoding="utf-8") as fichero_file:
+            fichero_file.write("INFORME DE COMPONENTES DE FABRICA\n")
+            fichero_file.write("=" * 50 + "\n\n")
+
+            if len(componentes_lst) == 0:
+                fichero_file.write("No hay componentes registrados.\n")
+            else:
+                for componente_dict in componentes_lst:
+                    fichero_file.write(
+                        "Codigo: " + componente_dict["codigo"] + "\n"
+                        + "Nombre: " + componente_dict["nombre"] + "\n"
+                        + "Cantidad: " + str(componente_dict["cantidad"]) + "\n"
+                        + "Calidad: " + componente_dict["calidad"] + "\n"
+                        + "Estacion: " + componente_dict["estacion"] + "\n"
+                        + "Estado de estacion: " + componente_dict["estado_estacion"] + "\n"
+                        + "Operador: " + componente_dict["operador"] + "\n"
+                        + "Fecha: " + componente_dict["fecha"] + "\n"
+                        + "-" * 50 + "\n"
+                    )
+
+        print("Informe guardado en informe_componentes.txt.")
+    except OSError as error:
+        print("No se ha podido crear el informe: " + str(error))

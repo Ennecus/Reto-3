@@ -57,3 +57,12 @@ def fn_ExportarInforme_vo(componentes_lst):
         print("Informe guardado en informe_componentes.txt.")
     except OSError as error:
         print("No se ha podido crear el informe: " + str(error))
+
+# ---------- BUSQUEDA Y VALIDACIONES ----------
+
+def fn_BuscarComponente_dict(componentes_lst, codigo_str):
+    # Busca un componente por su codigo.
+    for componente_dict in componentes_lst:
+        if componente_dict["codigo"].lower() == codigo_str.lower():
+            return componente_dict
+    return None

@@ -83,3 +83,19 @@ def fn_PedirFecha_str():
         if fn_FechaValida_bo(fecha_str):
             return fecha_str
         print("Fecha no valida. Usa DD-MM-YYYY HH:MM.")
+
+
+#Consultar componentes
+def fn_MostrarComponentes_vo(componentes_lst):
+    if len(componentes_lst) == 0:
+        print("No hay componentes registrados.")
+        return
+
+    for componente_dict in componentes_lst:
+        print(
+            componente_dict["codigo"] + " | "
+            + componente_dict["nombre"] + " | "
+            + "Cantidad: " + str(componente_dict["cantidad"]) + " | "
+            + componente_dict["calidad"] + " | "
+            + componente_dict["estacion"]
+        )

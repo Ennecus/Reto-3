@@ -22,3 +22,12 @@ def fn_CargarDatos_lst(archivo_str):
     except json.JSONDecodeError:
         print("El archivo JSON esta danado o tiene un formato incorrecto.")
         return []
+
+def fn_GuardarDatos_vo(lista_lst, archivo_str):
+    # Guarda una lista en un archivo JSON.
+    try:
+        with open(archivo_str, "w", encoding="utf-8") as fichero_file:
+            json.dump(lista_lst, fichero_file, indent=4, ensure_ascii=False)
+    except OSError as error:
+        print("No se han podido guardar los datos: " + str(error))
+

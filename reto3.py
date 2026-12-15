@@ -125,3 +125,67 @@ def fn_BuscarComponente_vo(componentes_lst):
 
     if not encontrado_bo:
         print("No se ha encontrado ningun componente.")
+
+
+
+def fn_CambiarEstadoEstacion_bo(componentes_lst, historial_lst):
+    codigo_str = input("Codigo del componente: ").strip()
+    componente_dict = fn_BuscarComponente_dict(componentes_lst, codigo_str)
+
+    if componente_dict is None:
+        print("No existe ningun componente con ese codigo.")
+        return False
+
+    print("\nNuevo estado de la estacion:")
+    print("1) Operativa")
+    print("2) Funcionamiento precario")
+    print("3) Fuera de linea")
+    opcion_str = input("Elige una opcion: ").strip()
+
+    match opcion_str:
+        case "1":
+            nuevo_estado_str = "Operativa"
+        case "2":
+            nuevo_estado_str = "Funcionamiento precario"
+        case "3":
+            nuevo_estado_str = "Fuera de linea"
+        case _:
+            print("Opcion no valida.")
+            return False
+
+    operador_str = input("Nombre del operador: ").strip()
+    if operador_str == "":
+        print("El operador no puede estar vacio.")
+        return False
+
+    fecha_str = fn_PedirFecha_str()
+    estado_anterior_str = componente_dict["estado_estacion"]
+    componente_dict["estado_estacion"] = nuevo_estado_str
+
+    historial_lst.append({
+        "codigo": componente_dict["codigo"],
+        "accion": "Cambio de estado de estacion",
+        "cantidad": 0,
+        "operador": operador_str,
+        "fecha": fecha_str,
+        "calidad": estado_anterior_str + " -> " + nuevo_estado_str
+    })
+
+    print("Estado de la estacion actualizado.")
+    return True
+
+
+def fn_MostrarHistorial_vo(historial_lst):
+    if len(historial_lst) == 0:
+        print("No hay movimientos registrados.")
+        return
+
+    for movimiento_dict in historial_lst:
+        print(
+            movimiento_dict["fecha"] + " | "
+            + movimiento_dict["codigo"] + " | "
+            + movimiento_dict["accion"] + " | "
+            + "Cantidad: " + str(movimiento_dict["cantidad"]) + " | "
+            + movimiento_dict["operador"] + " | "
+            + movimiento_dict["calidad"]
+        )

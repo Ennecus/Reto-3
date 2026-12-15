@@ -2,7 +2,7 @@ import json
 from datetime import datetime
 
 
-# ---------- CARGA Y GUARDADO DE DATOS ----------
+# Carga y guardado de datos
 
 def fn_CargarDatos_lst(archivo_str):
     # Carga una lista desde un archivo JSON.
@@ -58,7 +58,7 @@ def fn_ExportarInforme_vo(componentes_lst):
     except OSError as error:
         print("No se ha podido crear el informe: " + str(error))
 
-# ---------- BUSQUEDA Y VALIDACIONES ----------
+# Busqueda y validaciones
 
 def fn_BuscarComponente_dict(componentes_lst, codigo_str):
     # Busca un componente por su codigo.
@@ -66,3 +66,20 @@ def fn_BuscarComponente_dict(componentes_lst, codigo_str):
         if componente_dict["codigo"].lower() == codigo_str.lower():
             return componente_dict
     return None
+
+def fn_FechaValida_bo(fecha_str):
+    # Comprueba el formato DD-MM-YYYY HH:MM.
+    try:
+        datetime.strptime(fecha_str, "%d-%m-%Y %H:%M")
+        return True
+    except ValueError:
+        return False
+
+
+def fn_PedirFecha_str():
+    # Pide una fecha hasta que tenga el formato correcto.
+    while True:
+        fecha_str = input("Fecha y hora (DD-MM-YYYY HH:MM): ").strip()
+        if fn_FechaValida_bo(fecha_str):
+            return fecha_str
+        print("Fecha no valida. Usa DD-MM-YYYY HH:MM.")

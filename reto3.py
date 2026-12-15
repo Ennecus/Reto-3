@@ -99,3 +99,29 @@ def fn_MostrarComponentes_vo(componentes_lst):
             + componente_dict["calidad"] + " | "
             + componente_dict["estacion"]
         )
+
+def fn_BuscarComponente_vo(componentes_lst):
+    consulta_str = input("Introduce un codigo o parte del nombre: ").strip().lower()
+
+    if consulta_str == "":
+        print("La busqueda no puede estar vacia.")
+        return
+
+    encontrado_bo = False
+
+    for componente_dict in componentes_lst:
+        if (consulta_str == componente_dict["codigo"].lower()
+                or consulta_str in componente_dict["nombre"].lower()):
+            print("\nCodigo: " + componente_dict["codigo"])
+            print("Nombre: " + componente_dict["nombre"])
+            print("Cantidad: " + str(componente_dict["cantidad"]))
+            print("Calidad: " + componente_dict["calidad"])
+            print("Estacion: " + componente_dict["estacion"])
+            print("Estado de estacion: " + componente_dict["estado_estacion"])
+            print("Operador: " + componente_dict["operador"])
+            print("Fecha: " + componente_dict["fecha"])
+            print("Observaciones: " + componente_dict["observaciones"])
+            encontrado_bo = True
+
+    if not encontrado_bo:
+        print("No se ha encontrado ningun componente.")

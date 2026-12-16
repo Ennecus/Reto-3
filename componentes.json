@@ -1,0 +1,13 @@
+[
+    {
+        "codigo": "COMP1",
+        "nombre": "Motor de arranque",
+        "cantidad": 25,
+        "calidad": "Alta",
+        "estacion": "Linea de montaje 1",
+        "estado_estacion": "Operativa",
+        "operador": "Ekhi",
+        "fecha": "16-12-2026 13:12",
+        "observaciones": "Componente revisado y en buen estado"
+    }
+]

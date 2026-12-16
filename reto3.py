@@ -189,3 +189,56 @@ def fn_MostrarHistorial_vo(historial_lst):
             + movimiento_dict["operador"] + " | "
             + movimiento_dict["calidad"]
         )
+
+def fn_Main_vo():
+    archivo_componentes_str = "componentes.json"
+    archivo_historial_str = "historial_produccion.json"
+
+    componentes_lst = fn_CargarDatos_lst(archivo_componentes_str)
+    historial_lst = fn_CargarDatos_lst(archivo_historial_str)
+
+    while True:
+        print("\n===== CONTROL DE COMPONENTES DE FABRICA =====")
+        print("1) Mostrar componentes e inventario")
+        print("2) Buscar componente")
+        print("3) Cambiar estado de una estacion")
+        print("4) Mostrar historial de produccion")
+        print("5) Exportar informe TXT")
+        print("6) Guardar y salir")
+
+        opcion_str = input("Elige una opcion: ").strip()
+
+        match opcion_str:
+            case "1":
+                fn_MostrarComponentes_vo(componentes_lst)
+
+            case "2":
+                fn_BuscarComponente_vo(componentes_lst)
+
+            case "3":
+                cambiado_bo = fn_CambiarEstadoEstacion_bo(
+                    componentes_lst, historial_lst
+                )
+                if cambiado_bo:
+                    fn_GuardarDatos_vo(componentes_lst, archivo_componentes_str)
+                    fn_GuardarDatos_vo(historial_lst, archivo_historial_str)
+
+            case "4":
+                fn_MostrarHistorial_vo(historial_lst)
+
+            case "5":
+                fn_ExportarInforme_vo(componentes_lst)
+
+            case "6":
+                fn_GuardarDatos_vo(componentes_lst, archivo_componentes_str)
+                fn_GuardarDatos_vo(historial_lst, archivo_historial_str)
+                print("Datos guardados. Hasta luego.")
+                break
+
+            case _:
+                print("Opcion no valida. Elige una opcion del menu.")
+
+
+# Esta llamada inicia el programa.
+if __name__ == "__main__":
+    fn_Main_vo()

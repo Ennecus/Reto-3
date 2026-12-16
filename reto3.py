@@ -297,6 +297,83 @@ def fn_MostrarHistorial_vo(historial_lst):
             + movimiento_dict["calidad"]
         )
 
+def fn_RegistrarComponente_bo(componentes_lst):
+    print("\n===== REGISTRAR COMPONENTE =====")
+
+    codigo_str = input("Codigo del componente: ").strip()
+
+    if codigo_str == "":
+        print("El codigo no puede estar vacio.")
+        return False
+
+    if fn_BuscarComponente_dict(componentes_lst, codigo_str) is not None:
+        print("Ya existe un componente con ese codigo.")
+        return False
+
+    nombre_str = input("Nombre del componente: ").strip()
+
+    if nombre_str == "":
+        print("El nombre no puede estar vacio.")
+        return False
+
+    while True:
+        cantidad_str = input("Cantidad: ").strip()
+        try:
+            cantidad_int = int(cantidad_str)
+            if cantidad_int < 0:
+                print("La cantidad no puede ser negativa.")
+            else:
+                break
+        except ValueError:
+            print("Introduce una cantidad numerica.")
+
+    calidad_str = input("Calidad del componente: ").strip()
+    estacion_str = input("Estacion: ").strip()
+
+    print("\nEstado de la estacion:")
+    print("1) Operativa")
+    print("2) Funcionamiento precario")
+    print("3) Fuera de linea")
+
+    opcion_str = input("Elige una opcion: ").strip()
+
+    match opcion_str:
+        case "1":
+            estado_estacion_str = "Operativa"
+        case "2":
+            estado_estacion_str = "Funcionamiento precario"
+        case "3":
+            estado_estacion_str = "Fuera de linea"
+        case _:
+            print("Opcion no valida.")
+            return False
+
+    operador_str = input("Nombre del operador: ").strip()
+
+    if operador_str == "":
+        print("El operador no puede estar vacio.")
+        return False
+
+    fecha_str = fn_PedirFecha_str()
+    observaciones_str = input("Observaciones: ").strip()
+
+    componente_dict = {
+        "codigo": codigo_str,
+        "nombre": nombre_str,
+        "cantidad": cantidad_int,
+        "calidad": calidad_str,
+        "estacion": estacion_str,
+        "estado_estacion": estado_estacion_str,
+        "operador": operador_str,
+        "fecha": fecha_str,
+        "observaciones": observaciones_str
+    }
+
+    componentes_lst.append(componente_dict)
+
+    print("Componente registrado correctamente.")
+    return True
+
 def fn_Main_vo():
     """Ejecuta el menu principal del programa.
 
@@ -319,10 +396,11 @@ def fn_Main_vo():
         print("\n===== CONTROL DE COMPONENTES DE FABRICA =====")
         print("1) Mostrar componentes e inventario")
         print("2) Buscar componente")
-        print("3) Cambiar estado de una estacion")
-        print("4) Mostrar historial de produccion")
-        print("5) Exportar informe TXT")
-        print("6) Guardar y salir")
+        print("3) Registrar componentes")
+        print("4) Cambiar estado de una estacion")
+        print("5) Mostrar historial de produccion")
+        print("6) Exportar informe TXT")
+        print("7) Guardar y salir")
 
         opcion_str = input("Elige una opcion: ").strip()
 
@@ -334,6 +412,11 @@ def fn_Main_vo():
                 fn_BuscarComponente_vo(componentes_lst)
 
             case "3":
+                registrado_bo = fn_RegistrarComponente_bo(componentes_lst)
+                if registrado_bo:
+                    fn_GuardarDatos_vo(componentes_lst, archivo_componentes_str)
+
+            case "4":
                 cambiado_bo = fn_CambiarEstadoEstacion_bo(
                     componentes_lst, historial_lst
                 )
@@ -341,13 +424,13 @@ def fn_Main_vo():
                     fn_GuardarDatos_vo(componentes_lst, archivo_componentes_str)
                     fn_GuardarDatos_vo(historial_lst, archivo_historial_str)
 
-            case "4":
+            case "5":
                 fn_MostrarHistorial_vo(historial_lst)
 
-            case "5":
+            case "6":
                 fn_ExportarInforme_vo(componentes_lst)
 
-            case "6":
+            case "7":
                 fn_GuardarDatos_vo(componentes_lst, archivo_componentes_str)
                 fn_GuardarDatos_vo(historial_lst, archivo_historial_str)
                 print("Datos guardados. Hasta luego.")

@@ -5,7 +5,17 @@ from datetime import datetime
 # Carga y guardado de datos
 
 def fn_CargarDatos_lst(archivo_str):
-    # Carga una lista desde un archivo JSON.
+    """Carga una lista desde un archivo JSON.
+
+    Args:
+        archivo_str: Ruta del archivo JSON.
+
+    Returns:
+        Lista con los datos o una lista vacia si hay error.
+
+    Raises:
+        Ninguna.
+    """
     try:
         with open(archivo_str, "r", encoding="utf-8") as fichero_file:
             datos_lst = json.load(fichero_file)
@@ -24,7 +34,18 @@ def fn_CargarDatos_lst(archivo_str):
         return []
 
 def fn_GuardarDatos_vo(lista_lst, archivo_str):
-    # Guarda una lista en un archivo JSON.
+    """Guarda una lista en un archivo JSON.
+
+    Args:
+        lista_lst: Lista de datos a guardar.
+        archivo_str: Ruta del archivo JSON.
+
+    Returns:
+        None.
+
+    Raises:
+        Ninguna.
+    """
     try:
         with open(archivo_str, "w", encoding="utf-8") as fichero_file:
             json.dump(lista_lst, fichero_file, indent=4, ensure_ascii=False)
@@ -32,7 +53,17 @@ def fn_GuardarDatos_vo(lista_lst, archivo_str):
         print("No se han podido guardar los datos: " + str(error))
 
 def fn_ExportarInforme_vo(componentes_lst):
-    # Exporta los componentes a un archivo de texto.
+    """Exporta los componentes a un archivo de texto.
+
+    Args:
+        componentes_lst: Lista de componentes.
+
+    Returns:
+        None.
+
+    Raises:
+        KeyError: Si falta alguna clave en un componente.
+    """
     try:
         with open("informe_componentes.txt", "w", encoding="utf-8") as fichero_file:
             fichero_file.write("INFORME DE COMPONENTES DE FABRICA\n")
@@ -61,14 +92,35 @@ def fn_ExportarInforme_vo(componentes_lst):
 # Busqueda y validaciones
 
 def fn_BuscarComponente_dict(componentes_lst, codigo_str):
-    # Busca un componente por su codigo.
+    """Busca un componente por su codigo.
+
+    Args:
+        componentes_lst: Lista de componentes.
+        codigo_str: Codigo del componente a buscar.
+
+    Returns:
+        Diccionario del componente o None si no existe.
+
+    Raises:
+        KeyError: Si falta la clave codigo.
+    """
     for componente_dict in componentes_lst:
         if componente_dict["codigo"].lower() == codigo_str.lower():
             return componente_dict
     return None
 
 def fn_FechaValida_bo(fecha_str):
-    # Comprueba el formato DD-MM-YYYY HH:MM.
+    """Comprueba si la fecha tiene el formato DD-MM-YYYY HH:MM.
+
+    Args:
+        fecha_str: Cadena con la fecha y hora.
+
+    Returns:
+        True si es valida, False si no lo es.
+
+    Raises:
+        TypeError: Si fecha_str no es una cadena.
+    """
     try:
         datetime.strptime(fecha_str, "%d-%m-%Y %H:%M")
         return True
@@ -77,7 +129,17 @@ def fn_FechaValida_bo(fecha_str):
 
 
 def fn_PedirFecha_str():
-    # Pide una fecha hasta que tenga el formato correcto.
+    """Pide una fecha por consola hasta que sea valida.
+
+    Args:
+        Ninguno.
+
+    Returns:
+        Fecha valida en formato DD-MM-YYYY HH:MM.
+
+    Raises:
+        Ninguna.
+    """
     while True:
         fecha_str = input("Fecha y hora (DD-MM-YYYY HH:MM): ").strip()
         if fn_FechaValida_bo(fecha_str):
@@ -87,6 +149,17 @@ def fn_PedirFecha_str():
 
 #Consultar componentes
 def fn_MostrarComponentes_vo(componentes_lst):
+    """Muestra los componentes registrados por consola.
+
+    Args:
+        componentes_lst: Lista de componentes.
+
+    Returns:
+        None.
+
+    Raises:
+        KeyError: Si falta alguna clave en un componente.
+    """
     if len(componentes_lst) == 0:
         print("No hay componentes registrados.")
         return
@@ -101,6 +174,17 @@ def fn_MostrarComponentes_vo(componentes_lst):
         )
 
 def fn_BuscarComponente_vo(componentes_lst):
+    """Busca y muestra componentes por codigo o parte del nombre.
+
+    Args:
+        componentes_lst: Lista de componentes.
+
+    Returns:
+        None.
+
+    Raises:
+        KeyError: Si falta alguna clave en un componente.
+    """
     consulta_str = input("Introduce un codigo o parte del nombre: ").strip().lower()
 
     if consulta_str == "":
@@ -129,6 +213,18 @@ def fn_BuscarComponente_vo(componentes_lst):
 
 
 def fn_CambiarEstadoEstacion_bo(componentes_lst, historial_lst):
+    """Cambia el estado de la estacion de un componente y lo anota en el historial.
+
+    Args:
+        componentes_lst: Lista de componentes.
+        historial_lst: Lista del historial de movimientos.
+
+    Returns:
+        True si se actualizo el estado, False si no.
+
+    Raises:
+        KeyError: Si falta alguna clave necesaria.
+    """
     codigo_str = input("Codigo del componente: ").strip()
     componente_dict = fn_BuscarComponente_dict(componentes_lst, codigo_str)
 
@@ -176,6 +272,17 @@ def fn_CambiarEstadoEstacion_bo(componentes_lst, historial_lst):
 
 
 def fn_MostrarHistorial_vo(historial_lst):
+    """Muestra el historial de movimientos por consola.
+
+    Args:
+        historial_lst: Lista del historial de movimientos.
+
+    Returns:
+        None.
+
+    Raises:
+        KeyError: Si falta alguna clave en un movimiento.
+    """
     if len(historial_lst) == 0:
         print("No hay movimientos registrados.")
         return
@@ -191,6 +298,17 @@ def fn_MostrarHistorial_vo(historial_lst):
         )
 
 def fn_Main_vo():
+    """Ejecuta el menu principal del programa.
+
+    Args:
+        Ninguno.
+
+    Returns:
+        None.
+
+    Raises:
+        Ninguna.
+    """
     archivo_componentes_str = "componentes.json"
     archivo_historial_str = "historial_produccion.json"
 

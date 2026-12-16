@@ -2,18 +2,7 @@
 
 Programa de consola en Python para consultar componentes de una fábrica, buscar registros, cambiar el estado de una estación y consultar el historial de cambios. También permite exportar un informe de componentes a texto.
 
-## Requisitos
 
-- Python 3.10 o posterior.
-- No necesita instalar paquetes: solo utiliza módulos incluidos en Python (`json` y `datetime`).
-
-## Cómo ejecutarlo
-
-Abre una terminal en la carpeta del proyecto y ejecuta:
-
-```bash
-python reto3.py
-```
 
 El programa muestra un menú con estas opciones:
 
@@ -65,4 +54,3 @@ Todo el programa está en [`reto3.py`](reto3.py):
 - **Actualización:** `fn_CambiarEstadoEstacion_bo` valida los datos, actualiza el estado y añade el movimiento al historial.
 - **Inicio y menú:** `fn_Main_vo` carga los archivos, presenta las opciones y coordina las acciones. La condición `if __name__ == "__main__":` inicia el programa cuando se ejecuta directamente el archivo.
 
-El programa permite consultar las cantidades registradas, pero no incluye opciones para aumentarlas o reducirlas.
